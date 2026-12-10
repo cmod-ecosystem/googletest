@@ -1,44 +1,38 @@
+# cmod manifest for GoogleTest and GoogleMock
+# (https://github.com/google/googletest), built as one static library from
+# upstream's amalgamated units, gtest-all.cc and gmock-all.cc; the files they
+# include are excluded. A test program brings its own main(), as with
+# upstream's gtest and gmock CMake targets.
 [package]
 name = "googletest"
-version = "1.16.0"
-edition = "2023"
-authors = []
-
-[module]
-name = "com.github.cmod_ecosystem.googletest"
-root = "src/lib.cppm"
-
-[dependencies]
-"github.com/cmod-ecosystem/abseil-cpp" = { branch = "cmod-support" }
-
-[dev-dependencies]
-
-[build-dependencies]
-
-[features]
-
-[compat]
-cpp = ">=20"
-platforms = []
+version = "1.17.0"
+description = "Google Test and Mock - C++ testing framework"
+authors = ["Google Inc."]
+license = "BSD-3-Clause"
 
 [toolchain]
 compiler = "clang"
-cxx_standard = "20"
+cxx_standard = "17"
 
 [build]
 type = "static-lib"
-parallel = true
-incremental = true
-include_dirs = []
-extra_flags = []
-sources = []
-exclude = []
-
-[target]
-
-# ==========================================================
-# TODO: Manual dependency mapping needed
-# ==========================================================
-# find_package(absl) -> add Git URL to [dependencies]
-#   e.g. "github.com/abseil/abseil-cpp" = "^1.0"
-# find_package(re2) -> add Git URL to [dependencies]
+sources = ["googletest/src", "googlemock/src"]
+include_dirs = ["googletest/include", "googletest", "googlemock/include", "googlemock"]
+exclude = [
+    "gtest.cc",
+    "gtest-assertion-result.cc",
+    "gtest-death-test.cc",
+    "gtest-filepath.cc",
+    "gtest-matchers.cc",
+    "gtest-port.cc",
+    "gtest-printers.cc",
+    "gtest-test-part.cc",
+    "gtest-typed-test.cc",
+    "gtest_main.cc",
+    "gmock-cardinalities.cc",
+    "gmock-internal-utils.cc",
+    "gmock-matchers.cc",
+    "gmock-spec-builders.cc",
+    "gmock.cc",
+    "gmock_main.cc",
+]
